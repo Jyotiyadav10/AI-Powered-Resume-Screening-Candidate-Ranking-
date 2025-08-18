@@ -1,0 +1,16 @@
+{
+  "python": ["python"],
+  "java": ["java"],
+  "c++": ["c++", "cpp"],
+  "sql": ["sql", "mysql", "postgres", "postgresql"],
+  "mongodb": ["mongodb", "mongo"],
+  "javascript": ["javascript", "js"],
+  "react": ["react", "react.js", "reactjs"],
+  "node": ["node", "node.js", "nodejs"],
+  "express": ["express", "express.js"],
+  "nlp": ["nlp", "natural language processing"],
+  "ml": ["machine learning", "ml", "scikit-learn", "sklearn"],
+  "opencv": ["opencv"],
+  "spacy": ["spacy"],
+  "bert": ["bert", "sentence transformer", "transformers"]
+}

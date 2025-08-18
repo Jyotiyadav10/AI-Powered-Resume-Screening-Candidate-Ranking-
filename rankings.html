@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h3 class="page-title">📊 Rankings for: {{ job.title }} ({{ method|upper }})</h3>
+
+<div class="table-wrapper">
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Score</th>
+        <th>Top Insights</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ r.email or '-' }}</td>
+        <td>{{ r.phone or '-' }}</td>
+        <td><b>{{ r.final_score }}</b></td>
+        <td>
+          <span class="badge">Text: {{ r.details.sim_text|round(3) }}</span>
+          <span class="badge">Skills: {{ r.details.sim_skills|round(3) }}</span>
+          <span class="badge warning">Missing: {{ r.details.missing_must_have }}</span>
+          <span class="badge info">Exp: {{ r.details.exp_years }}</span>
+          <span class="badge success">Edu: {{ r.details.edu or '-' }}</span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<a href="/" class="btn back-btn">← Back</a>
+
+{% endblock %}

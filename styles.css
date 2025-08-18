@@ -1,0 +1,75 @@
+/* Card Layout for Sections */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+/* Form Grid Layout */
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-grid input,
+.form-grid textarea,
+.form-grid select {
+
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    width: 100%;
+
+}
+
+.form-grid textarea {
+    resize: vertical;
+}
+
+/* Buttons */
+.btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    display: inline-block;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.primary-btn { background: #007BFF; }
+.primary-btn:hover { background: #0056b3; }
+
+.success-btn { background: #28a745; }
+.success-btn:hover { background: #1e7e34; }
+
+.info-btn { background: #17a2b8; }
+.info-btn:hover { background: #117a8b; }
+
+.small-btn { padding: 6px 10px; font-size: 0.85rem; }
+
+/* Rank List */
+.rank-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.rank-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f9f9f9;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.job-title {
+    font-weight: 500;
+}
+

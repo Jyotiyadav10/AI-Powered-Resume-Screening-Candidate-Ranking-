@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<section class="card">
+  <h3>📝 Create Job</h3>
+  <form method="post" action="/job/create" class="form-grid">
+    <input name="title" placeholder="Job Title" required>
+    <textarea name="jd_text" rows="6" placeholder="Paste Job Description here..." required></textarea>
+    <input name="must_have_skills" placeholder="Must-have skills (comma-separated)">
+    <button type="submit" class="btn primary-btn">Create Job</button>
+  </form>
+</section>
+
+<section class="card">
+  <h3>📤 Upload Resume</h3>
+  <form method="post" action="/resume/upload" enctype="multipart/form-data" class="form-grid">
+    <label>Select Job (for ranking later):</label>
+    <select name="job_id">
+      {% for j in jobs %}
+        <option value="{{ j.id }}">{{ j.title }}</option>
+      {% endfor %}
+    </select>
+    <input type="file" name="file" accept=".pdf,.doc,.docx" required>
+    <button type="submit" class="btn primary-btn">Upload Resume</button>
+  </form>
+</section>
+
+<section class="card">
+  <h3>📊 Rank Candidates</h3>
+  <ul class="rank-list">
+    {% for j in jobs %}
+      <li>
+        <span class="job-title">{{ j.title }}</span>
+        <a href="/rank/{{ j.id }}?method=tfidf" class="btn small-btn info-btn">TF-IDF</a>
+        <a href="/rank/{{ j.id }}?method=bert" class="btn small-btn success-btn">BERT</a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% endblock %}
